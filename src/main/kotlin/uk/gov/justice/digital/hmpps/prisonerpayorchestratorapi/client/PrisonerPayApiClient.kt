@@ -57,4 +57,5 @@ data class PayRate(
 enum class PayStatusType {
   LONG_TERM_SICK,
   SHORT_TERM_SICK,
+  RETIRED,
 }

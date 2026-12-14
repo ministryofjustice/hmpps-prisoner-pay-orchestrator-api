@@ -98,6 +98,26 @@ class PrisonerPayApiClientTest {
   }
 
   @Test
+  fun `should retrieve retired pay status periods`() = runTest {
+    val latestStartDate = today()
+
+    val payStatusPeriods = listOf(
+      payStatusPeriod(prisonerNumber = "A1111AA", type = PayStatusType.RETIRED),
+    )
+
+    server.stubSearch(
+      latestStartDate = latestStartDate,
+      activeOnly = true,
+      type = PayStatusType.RETIRED,
+      response = payStatusPeriods,
+    )
+
+    val result = client.search(PENTONVILLE, latestStartDate, true, PayStatusType.RETIRED)
+
+    assertThat(result).isEqualTo(payStatusPeriods)
+  }
+
+  @Test
   fun `should retrieve pay rates`() = runTest {
     val today: LocalDate = LocalDate.now(clock)
     val payRates = listOf(
