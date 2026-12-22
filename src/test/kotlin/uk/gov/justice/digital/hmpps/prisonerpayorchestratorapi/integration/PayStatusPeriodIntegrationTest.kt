@@ -167,6 +167,33 @@ class PayStatusPeriodIntegrationTest : IntegrationTestBase() {
   }
 
   @Test
+  fun `search for pay status periods filtered by type RETIRED`() {
+    val latestStartDate = today()
+    val payStatusPeriods = listOf(
+      payStatusPeriod(prisonerNumber = "A1111AA", type = PayStatusType.RETIRED),
+    )
+    val prisoners = listOf(
+      prisoner(prisonerNumber = "A1111AA", firstName = "JOHN", lastName = "SMITH", cellLocation = "A-1-001"),
+    )
+
+    prisonPayApi().stubSearch(
+      prisonCode = PENTONVILLE,
+      latestStartDate = latestStartDate,
+      activeOnly = true,
+      type = PayStatusType.RETIRED,
+      response = payStatusPeriods,
+    )
+    prisonSearchApi().stubSearchByPrisonerNumbers(setOf("A1111AA"), prisoners)
+
+    val result = searchPayStatusPeriods(latestStartDate, true, PENTONVILLE, type = PayStatusType.RETIRED)
+      .successList<PayStatusPeriodDto>()
+
+    assertThat(result).hasSize(1)
+    assertThat(result[0].prisonerNumber).isEqualTo("A1111AA")
+    assertThat(result[0].type).isEqualTo(PayStatusType.RETIRED)
+  }
+
+  @Test
   fun `search returns bad request when type is invalid`() {
     webTestClient
       .get()

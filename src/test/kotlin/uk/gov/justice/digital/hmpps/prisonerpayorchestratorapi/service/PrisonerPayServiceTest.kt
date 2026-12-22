@@ -65,6 +65,21 @@ class PrisonerPayServiceTest {
   }
 
   @Test
+  fun `should return retired pay status periods when searching by type RETIRED`() = runTest {
+    val latestStartDate = today()
+    val payStatusPeriods = listOf(payStatusPeriod(prisonerNumber = "A1111AA", type = PayStatusType.RETIRED))
+
+    whenever(prisonerPayApiClient.search(PENTONVILLE, latestStartDate, true, PayStatusType.RETIRED)).thenReturn(payStatusPeriods)
+    whenever(prisonerSearchClient.findByPrisonerNumbers(setOf("A1111AA"))).thenReturn(listOf(prisoner(prisonerNumber = "A1111AA")))
+
+    val result = prisonerPayService.search(PENTONVILLE, PayStatusType.RETIRED, latestStartDate, true)
+
+    assertThat(result).hasSize(1)
+    assertThat(result[0].prisonerNumber).isEqualTo("A1111AA")
+    assertThat(result[0].type).isEqualTo(PayStatusType.RETIRED)
+  }
+
+  @Test
   fun `should return search results`() = runTest {
     val latestStartDate = today()
 
