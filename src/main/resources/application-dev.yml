@@ -6,5 +6,3 @@ springdoc:
     enabled: true
   swagger-ui:
     enabled: true
-    tags-sorter: alpha
-    version: 5.36.0
