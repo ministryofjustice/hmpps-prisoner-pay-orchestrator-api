@@ -70,7 +70,10 @@ management:
         time-to-live: 2000ms
 
 springdoc:
+  api-docs:
+    enabled: false
   swagger-ui:
+    enabled: false
+    tags-sorter: alpha
     # Must match the pinned swagger-ui webjar version in build.gradle.kts
     version: 5.36.0
-    tags-sorter: alpha

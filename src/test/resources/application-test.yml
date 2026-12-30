@@ -11,3 +11,9 @@ api:
       hmpps-auth: http://localhost:8090/auth
       prisoner-pay-api: http://localhost:8762
       prisoner-search: http://localhost:8092
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
