@@ -1,7 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.8"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.2.0"
   kotlin("plugin.spring") version "2.5.0"
 }
 
@@ -16,7 +16,7 @@ dependencies {
   // Pinned at 3.2.0: springdoc 3.2.1+ moves swagger-core to Jackson 3 (tools.jackson), which is
   // incompatible with io.swagger.parser.v3:swagger-parser (still Jackson 2 / swagger-core 2.2.x),
   // causing a NoSuchMethodError on io.swagger.v3.core.util.Yaml.mapper() in OpenApiDocsTest.
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1")
   // Temporarily pin swagger-ui for dompurify issues CVE-2026-11680(2-4)
   constraints {
     implementation("org.webjars:swagger-ui:5.36.0")
